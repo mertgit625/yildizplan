@@ -1,0 +1,9 @@
+{
+  "appId": "com.yildizplanim.app",
+  "appName": "Yıldız Planım",
+  "webDir": "www",
+  "android": {
+    "allowMixedContent": true,
+    "backgroundColor": "#f3f5fc"
+  }
+}

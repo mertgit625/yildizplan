@@ -1,0 +1,16 @@
+{
+  "name": "yildiz-planim",
+  "version": "1.0.0",
+  "description": "İlkokul 3. sınıf öğrencisi için haftalık ders ve etkinlik takip uygulaması",
+  "scripts": {
+    "prepare:www": "node scripts/copy-www.js",
+    "sync": "npm run prepare:www && npx cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.2.0",
+    "@capacitor/core": "^6.2.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.2.0"
+  }
+}

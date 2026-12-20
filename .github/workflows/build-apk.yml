@@ -1,0 +1,61 @@
+name: Android APK Derle
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Kodu indir
+        uses: actions/checkout@v4
+
+      - name: Node.js kur
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Java 17 kur
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Bağımlılıkları yükle
+        run: npm install
+
+      - name: Web dosyalarını hazırla ve Android projesini oluştur
+        run: |
+          npm run prepare:www
+          if [ ! -d "android" ]; then
+            npx cap add android
+          fi
+          npx cap sync android
+
+      - name: Uygulama ikonlarını Android projesine uygula
+        run: |
+          for dir in android/app/src/main/res/mipmap-*; do
+            if [ -d "$dir" ]; then
+              cp icons/icon-192.png "$dir/ic_launcher.png" 2>/dev/null || true
+              cp icons/icon-192.png "$dir/ic_launcher_round.png" 2>/dev/null || true
+              cp icons/icon-512.png "$dir/ic_launcher_foreground.png" 2>/dev/null || true
+            fi
+          done
+
+      - name: APK derle
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: APK adını düzenle
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk Yildiz-Planim.apk
+
+      - name: APK dosyasını yükle (Artifacts)
+        uses: actions/upload-artifact@v4
+        with:
+          name: Yildiz-Planim-APK
+          path: Yildiz-Planim.apk
+          retention-days: 30

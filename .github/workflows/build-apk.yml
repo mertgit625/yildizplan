@@ -56,7 +56,16 @@ jobs:
           fi
 
           rm -rf www && mkdir -p www
-          for item in index.html manifest.webmanifest sw.js css js icons; do
+          if [ -f "Yildiz-Planim-Tablet.html" ]; then
+            cp Yildiz-Planim-Tablet.html www/index.html
+          else
+            cp index.html www/index.html
+            mkdir -p www/css www/js www/icons
+            find . -maxdepth 3 -name "style.css" -exec cp {} www/css/style.css \;
+            find . -maxdepth 3 -name "data.js" -exec cp {} www/js/data.js \;
+            find . -maxdepth 3 -name "app.js" -exec cp {} www/js/app.js \;
+          fi
+          for item in manifest.webmanifest sw.js icons; do
             if [ -e "$item" ]; then
               cp -r "$item" www/
             fi
